@@ -3,6 +3,7 @@ import matchesRouter from "./routes/matches.js";
 import http from "http";
 import { webSocketServer } from "./ws/index.js";
 import { securityMiddleware } from "./config/arcjet.js";
+import commentaryRouter from "./routes/commentary.js";
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
@@ -18,9 +19,11 @@ app.get("/", (req, res) => {
 });
 
 app.use("/matches", matchesRouter);
+app.use("/commentary", commentaryRouter);
 
-const { broadcastMatchCreated } = webSocketServer(server);
+const { broadcastMatchCreated, broadcastCommentary } = webSocketServer(server);
 app.locals.broadcastMatchCreated = broadcastMatchCreated;
+app.locals.broadcastCommentary = broadcastCommentary;
 
 server.listen(PORT, HOST, () => {
   const baseUrl =
